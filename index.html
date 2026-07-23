@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service de Poupées de Souvenirs Automatiques - Excellence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Special+Elite&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. ARCHITECTURE GLOBALE & CONFIGURATION
+           ========================================== */
+        *, *::before, *::after { box-sizing: border-box; }
+        
+        :root {
+            --wood-dark: #0f0703;
+            --wood-medium: #231107;
+            --wood-light: #3d1f0e;
+            --gold-antique: #c9a45c;
+            --gold-bright: #e5c17b;
+            --paper-creme: #fbf8f0;
+            --ink: #2b2621;
+            --font-ui: 'Cinzel', serif;
+            --font-typewriter: 'Special Elite', monospace;
+            --font-script: 'Great Vibes', cursive;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: #020305;
+            color: #fff;
+            overflow: hidden;
+            user-select: none;
+            font-family: var(--font-ui);
+        }
+
+        .main-container {
+            position: relative; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+        }
+
+        /* ==========================================
+           2. DÉCOR ENRICHI : FENÊTRE CINE & HORLOGE DYNAMIQUE
+           ========================================== */
+        .window-framework {
+            position: absolute; top: 0; left: 0; width: 100%; height: 60vh;
+            background: linear-gradient(to bottom, #060d1c 0%, #13142b 40%, #3a2d41 70%, #704b49 100%);
+            z-index: 1; overflow: hidden;
+            box-shadow: inset 0 -40px 80px rgba(0,0,0,0.7);
+        }
+        .stars {
+            position: absolute; width: 100%; height: 100%;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px);
+            background-size: 180px 180px; opacity: 0.35;
+        }
+        .mountains {
+            position: absolute; bottom: 0; width: 100%; height: 130px;
+            background: linear-gradient(to top, #09060e, transparent);
+            clip-path: polygon(0% 100%, 0% 75%, 12% 58%, 28% 72%, 48% 48%, 68% 68%, 85% 52%, 100% 68%, 100% 100%);
+            opacity: 0.65;
+        }
+        .window-panes {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border: clamp(12px, 3.5vw, 28px) solid #080402; border-bottom: none;
+            display: flex; justify-content: center;
+        }
+        .window-bar-v { width: clamp(6px, 1.2vw, 12px); height: 100%; background: #080402; position: absolute; left: 50%; transform: translateX(-50%); }
+        .window-bar-h { width: 100%; height: clamp(6px, 1.2vw, 12px); background: #080402; position: absolute; top: 35%; }
+
+        /* VÉRITABLE HORLOGE ANCIENNE ÉPURÉE */
+        .vintage-clock {
+            position: absolute; top: 35px; right: 6vw;
+            width: 130px; height: 130px;
+            z-index: 3;
+        }
+        .clock-face {
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, #fbf7eb 60%, #eadaa2 95%, #bca168 100%);
+            border: 8px solid #1a0f07;
+            outline: 2px solid var(--gold-antique);
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.65), inset 0 4px 12px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .roman-number {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #2b2116;
+            padding: 6px;
+            font-family: var(--font-ui);
+        }
+
+        .clock-hands {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 5;
+        }
+        .clock-center-pin {
+            position: absolute; top: 50%; left: 50%;
+            width: 8px; height: 8px; background: #1a1108;
+            border: 1px solid var(--gold-bright);
+            border-radius: 50%; transform: translate(-50%, -50%); z-index: 10;
+        }
+        .hand-hour {
+            position: absolute; top: 20%; left: 50%; width: 3.5px; height: 30%; background: #1a1108;
+            transform-origin: bottom center; transform: translateX(-50%) rotate(0deg); border-radius: 4px 4px 2px 2px;
+        }
+        .hand-minute {
+            position: absolute; top: 10%; left: 50%; width: 2.5px; height: 40%; background: #2b1d10;
+            transform-origin: bottom center; transform: translateX(-50%) rotate(0deg); border-radius: 3px 3px 1px 1px;
+        }
+
+        /* Ambiance Fine */
+        .atmospheric-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 100%, rgba(147, 51, 234, 0.15) 0%, rgba(219, 39, 119, 0.03) 40%, rgba(0,0,0,0) 75%);
+            z-index: 4; pointer-events: none;
+        }
+        .particle-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 4; overflow: hidden;
+        }
+
+        /* ==========================================
+           3. MEUBLES DE BUREAU HAUTE QUALITÉ & ACCESSOIRES
+           ========================================== */
+        .desk-surface {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 55vh;
+            background: linear-gradient(to bottom, var(--wood-medium) 0%, var(--wood-dark) 100%);
+            box-shadow: inset 0 25px 50px rgba(0,0,0,0.9), 0 -15px 60px rgba(0,0,0,0.95);
+            border-top: 5px solid #1f0f07; z-index: 5;
+        }
+        .desk-surface::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0.02) 40px, rgba(0,0,0,0) 80px);
+            pointer-events: none;
+        }
+
+        .desk-pad {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 95vw; max-width: 1020px; height: 51vh;
+            background: linear-gradient(135deg, #18110e 0%, #0a0705 100%);
+            border-radius: 16px 16px 0 0;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.98), 0 -8px 25px rgba(0,0,0,0.6);
+            border: 3px solid #291a13; border-bottom: none; z-index: 6;
+        }
+        .desk-pad::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 30px; height: 30px;
+            border-top: 4px solid var(--gold-antique); border-left: 4px solid var(--gold-antique); border-top-left-radius: 12px;
+        }
+        .desk-pad::after {
+            content: ''; position: absolute; top: 0; right: 0; width: 30px; height: 30px;
+            border-top: 4px solid var(--gold-antique); border-right: 4px solid var(--gold-antique); border-top-right-radius: 12px;
+        }
+
+        .desk-scene {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 7; opacity: 0; transition: opacity 2s ease-in-out;
+            display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+            padding-bottom: max(15px, 2.5vh);
+        }
+        .desk-scene.active { opacity: 1; }
+
+        .candle-holder {
+            position: absolute; bottom: max(60px, 12vh); left: clamp(20px, 6vw, 120px);
+            width: 60px; height: 120px; z-index: 15;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .candle-base {
+            width: 50px; height: 12px; background: radial-gradient(circle at 50% 30%, var(--gold-bright), #6e5220);
+            border-radius: 6px; box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+            position: absolute; bottom: 0;
+        }
+        .candle-stem {
+            width: 18px; height: 75px; background: linear-gradient(to right, #eaddc3, #f7f3e9, #c7ba9d);
+            border-radius: 3px 3px 0 0; position: absolute; bottom: 10px;
+            box-shadow: inset -3px 0 6px rgba(0,0,0,0.15), 0 3px 6px rgba(0,0,0,0.3);
+        }
+        .candle-stem::before {
+            content: ''; position: absolute; top: 8px; left: 2px; width: 5px; height: 20px;
+            background: #eaddc3; border-radius: 0 0 4px 4px;
+        }
+        .candle-wick { width: 2px; height: 8px; background: #333; position: absolute; bottom: 85px; }
+        .candle-flame {
+            width: 14px; height: 26px; background: radial-gradient(circle at 50% 80%, #ffffff 20%, #ffb700 60%, rgba(239,68,68,0) 100%);
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            position: absolute; bottom: 92px;
+            animation: flicker 0.15s infinite alternate ease-in-out;
+            box-shadow: 0 0 30px #f59e0b, 0 0 60px rgba(245,158,11,0.4);
+            transform-origin: bottom center;
+        }
+        @keyframes flicker {
+            0% { transform: scale(0.96) rotate(-1deg); opacity: 0.95; }
+            100% { transform: scale(1.04) rotate(1.3deg); opacity: 1; }
+        }
+
+        .writing-set {
+            position: absolute; bottom: max(60px, 12vh); right: clamp(20px, 6vw, 120px);
+            width: 80px; height: 100px; z-index: 15;
+        }
+        .inkwell {
+            width: 44px; height: 38px;
+            background: radial-gradient(circle at 30% 30%, #2a3342 10%, #0d131a 80%);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 8px 8px 4px 4px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.75), inset 0 2px 4px rgba(255,255,255,0.2);
+            position: absolute; bottom: 0; right: 0;
+        }
+        .inkwell-neck {
+            width: 20px; height: 10px; background: linear-gradient(to right, #1a2333, #0a0d14);
+            border: 2px solid var(--gold-antique); border-radius: 2px;
+            position: absolute; bottom: 37px; right: 12px;
+        }
+        .feather-pen {
+            width: 6px; height: 110px;
+            background: linear-gradient(to right, #d4af37, #aa841c);
+            position: absolute; bottom: 20px; right: 28px;
+            transform: rotate(-35deg); transform-origin: bottom center;
+        }
+        .feather-pen::before {
+            content: ''; position: absolute; bottom: 25px; left: -14px; width: 34px; height: 90px;
+            background: linear-gradient(to left, #f5f2eb 0%, #e1dacf 70%, rgba(255,255,255,0) 100%);
+            clip-path: polygon(50% 0%, 100% 20%, 90% 50%, 75% 80%, 50% 100%, 25% 80%, 10% 50%, 0% 20%);
+            transform: rotate(5deg);
+        }
+
+        /* ==========================================
+           4. LA MACHINE INTERACTIVE
+           ========================================== */
+        .typewriter-workspace {
+            position: relative; width: 92vw; max-width: 620px;
+            height: 48vh; max-height: 460px;
+            display: flex; flex-direction: column; justify-content: flex-end; z-index: 10;
+        }
+
+        .paper-carriage {
+            width: 84%; margin: 0 auto;
+            position: absolute; top: 0; bottom: 130px; left: 8%;
+            z-index: 8; display: flex; justify-content: center;
+            will-change: transform;
+            transition: transform 0.22s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+        .paper-container {
+            width: 100%; height: 100%; background: var(--paper-creme);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.65), inset 0 0 40px rgba(185, 155, 115, 0.22);
+            border: 1px solid #dfd5c2; border-radius: 2px 2px 0 0;
+            overflow: hidden; position: relative;
+        }
+        .paper {
+            width: 100%; padding: 25px 25px 80px 25px; color: var(--ink);
+            transform: translateY(0px);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @media (max-width: 650px) {
+            .paper { padding: 15px 15px 60px 15px; }
+            .typewriter-workspace { height: 46vh; }
+            .paper-carriage { bottom: 100px; }
+            .candle-holder, .writing-set, .vintage-clock { display: none; }
+        }
+
+        .paper-header {
+            font-size: 0.6rem; text-align: center; letter-spacing: 4px;
+            color: rgba(60, 45, 30, 0.4); margin-bottom: 15px;
+            border-bottom: 1px solid rgba(60, 45, 30, 0.1); padding-bottom: 5px;
+        }
+        .text-area {
+            font-family: var(--font-typewriter); font-size: clamp(0.72rem, 2.6vw, 0.95rem);
+            line-height: 1.8; white-space: pre-wrap; word-break: break-word;
+        }
+        .caret {
+            display: inline-block; width: 6px; height: 14px;
+            background-color: var(--ink); animation: blink 0.8s infinite;
+            vertical-align: middle; margin-left: 2px;
+        }
+
+        .typewriter-chassis {
+            position: relative; width: 100%;
+            background: linear-gradient(135deg, #1f1f1f 0%, #0d0d0d 100%);
+            border-top: 5px solid #3a3a3a; border-radius: 8px 8px 4px 4px;
+            box-shadow: 0 -12px 35px rgba(0,0,0,0.9), inset 0 1px 2px rgba(255,255,255,0.1);
+            z-index: 12; padding: 12px 16px; border: 1px solid #000;
+        }
+        .roller-assembly {
+            position: absolute; top: -12px; left: 5%; width: 90%; height: 16px;
+            background: linear-gradient(to bottom, #111, #2f2f2f 50%, #080808);
+            border-radius: 2px; z-index: 9;
+        }
+
+        .keyboard-container { width: 100%; display: flex; flex-direction: column; gap: 4px; margin-top: 5px; }
+        .keyboard-row { display: flex; justify-content: center; gap: 4px; }
+        .key {
+            width: clamp(16px, 6.6vw, 26px); height: clamp(16px, 6.6vw, 26px);
+            background: radial-gradient(circle, #2e2e2e 40%, #171717 100%);
+            border: 1px solid var(--gold-antique); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-ui); font-size: clamp(0.42rem, 1.8vw, 0.62rem);
+            font-weight: 700; color: #ccb285; box-shadow: 0 2px 3px rgba(0,0,0,0.75);
+            transition: all 0.05s;
+        }
+        .key.active {
+            transform: translateY(1px);
+            background: radial-gradient(circle, #fff5e0 20%, var(--gold-antique) 100%);
+            color: #000; box-shadow: 0 0 10px #ffeabf;
+        }
+
+        /* ==========================================
+           5. ENVELOPPE ET FINALE
+           ========================================== */
+        .envelope-wrapper {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.85);
+            width: 92vw; max-width: 450px; height: auto; aspect-ratio: 4/3;
+            z-index: 100; opacity: 0; display: none;
+            transition: all 1.4s cubic-bezier(0.15, 0.85, 0.2, 1);
+        }
+        .envelope {
+            width: 100%; height: 100%; background: #decfaa; border: 1px solid #b5a27e;
+            box-shadow: 0 35px 70px rgba(0,0,0,0.9);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; padding: 20px;
+        }
+        .envelope-text { font-family: var(--font-ui); text-align: center; color: #2e241c; z-index: 5; }
+        .env-to { font-size: clamp(0.65rem, 2.5vw, 0.8rem); letter-spacing: 4px; opacity: 0.7; margin-bottom: 5px; }
+        .env-name { font-size: clamp(1.2rem, 4.8vw, 1.65rem); font-weight: 700; letter-spacing: 5px; }
+        .env-sub { font-family: var(--font-script); font-size: clamp(1.5rem, 5.8vw, 2.1rem); color: #593b24; }
+
+        .elegant-seal {
+            width: clamp(52px, 14vw, 72px); height: clamp(52px, 14vw, 72px);
+            background: radial-gradient(circle at 35% 35%, #b91c1c 10%, #6b0707 85%);
+            border-radius: 50%; box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+            margin-top: 15px; cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .intro-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #020305; z-index: 1000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1.2s;
+        }
+        .brooch-btn {
+            width: 72px; height: 96px;
+            background: radial-gradient(circle at 35% 30%, #10b981, #04543b 75%);
+            border: 4px solid var(--gold-antique);
+            border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.6);
+            cursor: pointer; margin-bottom: 25px;
+        }
+        .intro-quote {
+            color: #d1d5db; font-size: clamp(0.8rem, 3.2vw, 1.05rem);
+            letter-spacing: 2px; text-align: center; max-width: 80%; line-height: 1.8;
+        }
+        .intro-author { margin-top: 15px; font-size: 0.75rem; letter-spacing: 4px; color: var(--gold-antique); }
+
+        .dawn-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #11203b 0%, #3f5377 45%, #fcebc4 100%);
+            z-index: 500; display: none; opacity: 0; transition: opacity 2s ease-in-out;
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; text-align: center;
+            overflow: hidden;
+        }
+        .dawn-title { font-size: clamp(1.8rem, 6.5vw, 3.2rem); color: #1c1612; letter-spacing: 7px; text-transform: uppercase; font-weight: 700; z-index: 10; }
+        .dawn-name { font-family: var(--font-script); font-size: clamp(2.6rem, 9.5vw, 4.2rem); color: #4a301e; margin: 10px 0; z-index: 10; }
+        .dawn-quote { font-size: clamp(0.85rem, 3.2vw, 1.25rem); color: #3b2c22; letter-spacing: 2px; font-weight: 600; z-index: 10; }
+
+        .petal { position: absolute; pointer-events: none; will-change: transform; z-index: 5; }
+        .sakura { background: linear-gradient(135deg, #ffcada, #ec4899); border-radius: 150% 0 150% 150% / 150% 0 150% 150%; }
+        .rose { background: linear-gradient(135deg, #f43f5e, #be123c); border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; }
+
+        .word-gold { color: #c2993d; font-weight: 600; }
+        .word-blue { color: #468bad; font-style: italic; }
+        .word-pink { color: #cc4570; }
+
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        .paper-container.flying { animation: sheetExit 1.3s cubic-bezier(0.25, 1, 0.2, 1) forwards; }
+        @keyframes sheetExit { 100% { transform: translateY(-700px) rotate(-6deg) scale(0.85); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="particle-container" id="ambientParticles"></div>
+
+    <!-- Écran d'Introduction -->
+    <div class="intro-screen" id="intro">
+        <div class="brooch-btn" onclick="startExperience()"></div>
+        <div class="intro-quote">« Si le client le désire, je me déplace n'importe où. »</div>
+        <div class="intro-author">— VIOLET EVERGARDEN</div>
+    </div>
+
+    <!-- Décors Fixes -->
+    <div class="window-framework">
+        <div class="stars"></div>
+        <div class="mountains"></div>
+        <div class="window-panes">
+            <div class="window-bar-v"></div>
+            <div class="window-bar-h"></div>
+        </div>
+        
+        <!-- Véritable Horloge sans balancier -->
+        <div class="vintage-clock">
+            <div class="clock-face" id="clockFace">
+                <div class="clock-hands">
+                    <div class="clock-center-pin"></div>
+                    <div class="hand-hour" id="hourHand"></div>
+                    <div class="hand-minute" id="minuteHand"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="desk-surface"></div>
+
+    <!-- Conteneur Principal -->
+    <div class="main-container">
+        <div class="desk-scene" id="desk">
+            <div class="atmospheric-overlay"></div>
+            <div class="desk-pad"></div>
+            
+            <div class="candle-holder">
+                <div class="candle-flame"></div>
+                <div class="candle-wick"></div>
+                <div class="candle-stem"></div>
+                <div class="candle-base"></div>
+            </div>
+
+            <div class="writing-set">
+                <div class="feather-pen"></div>
+                <div class="inkwell-neck"></div>
+                <div class="inkwell"></div>
+            </div>
+            
+            <div class="typewriter-workspace" id="workspace">
+                <div class="paper-carriage" id="carriage">
+                    <div class="paper-container" id="paperContainer">
+                        <div class="paper" id="paper">
+                            <div class="paper-header">C.H. POSTAL COMPANY</div>
+                            <div class="text-area" id="textOutput"><span class="caret"></span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="typewriter-chassis">
+                    <div class="roller-assembly"></div>
+                    <div class="keyboard-container">
+                        <div class="keyboard-row">
+                            <div class="key" data-key="A">A</div><div class="key" data-key="Z">Z</div><div class="key" data-key="E">E</div><div class="key" data-key="R">R</div><div class="key" data-key="T">T</div><div class="key" data-key="Y">Y</div><div class="key" data-key="U">U</div><div class="key" data-key="I">I</div><div class="key" data-key="O">O</div><div class="key" data-key="P">P</div>
+                        </div>
+                        <div class="keyboard-row">
+                            <div class="key" data-key="Q">Q</div><div class="key" data-key="S">S</div><div class="key" data-key="D">D</div><div class="key" data-key="F">F</div><div class="key" data-key="G">G</div><div class="key" data-key="H">H</div><div class="key" data-key="J">J</div><div class="key" data-key="K">K</div><div class="key" data-key="L">L</div><div class="key" data-key="M">M</div>
+                        </div>
+                        <div class="keyboard-row">
+                            <div class="key" data-key="W">W</div><div class="key" data-key="X">X</div><div class="key" data-key="C">V</div><div class="key" data-key="V">V</div><div class="key" data-key="B">B</div><div class="key" data-key="N">N</div><div class="key" data-key="SPACE" style="width: 36%; border-radius: 6px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="envelope-wrapper" id="envelopeContainer">
+                <div class="envelope">
+                    <div class="envelope-text">
+                        <div class="env-to">POUR :</div>
+                        <div class="env-name">LADY PARASITE</div>
+                        <div class="env-sub">( Céline )</div>
+                    </div>
+                    <div class="elegant-seal" onclick="finishExperience()">
+                        <svg style="width:55%; height:55%; opacity:0.8;" viewBox="0 0 100 100">
+                            <path d="M30,70 L70,30 M70,30 Q80,20 90,20 Q80,40 70,30" stroke="#fca5a5" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran final de l'aube -->
+    <div class="dawn-screen" id="dawn">
+        <div class="dawn-title">Joyeux Anniversaire</div>
+        <div class="dawn-name">Céline</div>
+        <div class="dawn-quote">« Puisse votre chemin être baigné de lumière. »</div>
+    </div>
+
+    <script>
+        let audioCtx;
+        let pContainer = document.getElementById('ambientParticles');
+
+        const texte = [
+            { t: "À Céline,\n\n" },
+            { t: "Je te souhaite un merveilleux " },
+            { t: "anniversaire", c: "word-gold" },
+            { t: ". Que ce nouveau chapitre de ton histoire soit marqué par " },
+            { t: "l'accomplissement", c: "word-gold" },
+            { t: ", la " },
+            { t: "sérénité", c: "word-blue" },
+            { t: " et de précieux instants de " },
+            { t: "bonheur", c: "word-pink" },
+            { t: "; Puisse-t-il t'offrir de belles découvertes et tout ce qui saura embellir ton chemin.\n\n" },
+            { t: "Joyeux anniversaire.", c: "word-gold" }
+        ];
+
+        function setupClock() {
+            const face = document.getElementById('clockFace');
+            const numerals = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+            
+            numerals.forEach((num, index) => {
+                const numDiv = document.createElement('div');
+                numDiv.className = 'roman-number';
+                numDiv.textContent = num;
+                const angle = index * 30;
+                numDiv.style.transform = `rotate(${angle}deg)`;
+                face.appendChild(numDiv);
+            });
+
+            updateClockTime();
+            setInterval(updateClockTime, 1000);
+        }
+
+        function updateClockTime() {
+            const now = new Date();
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            const hourAngle = (hours * 30) + (minutes * 0.5);
+            const minuteAngle = (minutes * 6) + (seconds * 0.1);
+
+            document.getElementById('hourHand').style.transform = `translateX(-50%) rotate(${hourAngle}deg)`;
+            document.getElementById('minuteHand').style.transform = `translateX(-50%) rotate(${minuteAngle}deg)`;
+        }
+
+        function startExperience() {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            setupClock();
+            startFlowerRain();
+            
+            document.getElementById('intro').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro').style.display = 'none';
+                document.getElementById('desk').classList.add('active');
+                setTimeout(typeLetter, 1000);
+            }, 1200);
+        }
+
+        async function typeLetter() {
+            const out = document.getElementById('textOutput');
+            const carriage = document.getElementById('carriage');
+            const paper = document.getElementById('paper');
+            const pContainer = document.getElementById('paperContainer');
+            
+            let posX = 0;
+            let paperY = 0;
+            const containerHeight = pContainer.clientHeight;
+
+            for (let section of texte) {
+                let span = document.createElement('span');
+                if (section.c) span.className = section.c;
+                out.insertBefore(span, out.lastChild);
+
+                for (let i = 0; i < section.t.length; i++) {
+                    let char = section.t[i];
+                    span.textContent += char;
+
+                    playClack(); 
+                    illuminateKey(char);
+
+                    if (char !== '\n') {
+                        posX -= window.innerWidth < 600 ? 0.7 : 1.3;
+                        carriage.style.transform = `translate3d(${posX}px, 0, 0)`;
+                    } else {
+                        posX = 0;
+                        playDing(); 
+                        carriage.style.transition = 'transform 0.25s ease-out';
+                        carriage.style.transform = `translate3d(0, 0, 0)`;
+                        await new Promise(r => setTimeout(r, 350));
+                        carriage.style.transition = 'none';
+                    }
+
+                    const caretOffset = out.lastChild.offsetTop;
+                    if (caretOffset > (containerHeight - 100)) {
+                        paperY = -(caretOffset - (containerHeight - 100));
+                        paper.style.transform = `translateY(${paperY}px)`;
+                    }
+
+                    // Rythme humain dynamique
+                    let delay = 50 + Math.random() * 60;
+                    if (char === ' ') {
+                        delay = 110 + Math.random() * 90;
+                    } else if (['.', ',', ';', ':'].includes(char)) {
+                        delay = 320 + Math.random() * 150;
+                    } else if (i > 0 && section.t[i-1] !== ' ' && Math.random() > 0.75) {
+                        delay = 25;
+                    }
+
+                    await new Promise(r => setTimeout(r, delay));
+                }
+            }
+
+            setTimeout(() => {
+                playPaperSweep();
+                pContainer.classList.add('flying');
+                setTimeout(showEnvelope, 1100);
+            }, 1600);
+        }
+
+        function illuminateKey(char) {
+            let keyNode = (char === ' ' || char === '\n') ? 
+                document.querySelector('.key[data-key="SPACE"]') : 
+                document.querySelector(`.key[data-key="${char.toUpperCase()}"]`);
+            if (keyNode) {
+                keyNode.classList.add('active');
+                setTimeout(() => keyNode.classList.remove('active'), 70);
+            }
+        }
+
+        function showEnvelope() {
+            const ws = document.getElementById('workspace');
+            const env = document.getElementById('envelopeContainer');
+            ws.style.transform = 'scale(0.8) translateY(120px)';
+            ws.style.opacity = '0';
+            setTimeout(() => {
+                ws.style.display = 'none';
+                env.style.display = 'block';
+                setTimeout(() => { 
+                    env.style.opacity = '1'; 
+                    env.style.transform = 'translate(-50%, -50%) scale(1)'; 
+                }, 50);
+            }, 700);
+        }
+
+        function finishExperience() {
+            playSwitch();
+            const dawn = document.getElementById('dawn');
+            dawn.style.display = 'flex';
+            
+            setTimeout(() => { 
+                dawn.style.opacity = '1';
+                playDawnChords();
+                // Génération uniforme des pétales sur tout le nouvel écran
+                setInterval(() => { createPetal(dawn, true); }, 35);
+            }, 200);
+        }
+
+        // --- ENSEMBLE FLUIDE DE PARTICULES ÉCRANS INDÉPENDANTS ---
+        function startFlowerRain() {
+            setInterval(() => { createPetal(pContainer, false); }, 90);
+        }
+
+        function createPetal(targetContainer, isFinalScene) {
+            const p = document.createElement('div');
+            const isSakura = Math.random() > 0.45;
+            p.className = `petal ${isSakura ? 'sakura' : 'rose'}`;
+            
+            const size = isSakura ? (6 + Math.random() * 8) : (8 + Math.random() * 9);
+            p.style.width = `${size}px`;
+            p.style.height = `${size * 1.2}px`;
+            
+            // Correction fondamentale : positionnement horizontal aléatoire complet basé sur la cible
+            let posX = Math.random() * window.innerWidth;
+            
+            // Si c'est l'écran final, on distribue aussi verticalement au départ pour remplir l'espace immédiatement
+            let posY = isFinalScene ? (Math.random() * window.innerHeight - 50) : -20;
+            
+            let speedY = isFinalScene ? (1.5 + Math.random() * 2.0) : (0.9 + Math.random() * 1.4);
+            let speedX = (Math.random() - 0.5) * 0.8;
+            let angle = Math.random() * 360;
+            let spinSpeed = (Math.random() - 0.5) * 2.0;
+            let waveFreq = 0.01 + Math.random() * 0.015;
+            let waveAmp = 15 + Math.random() * 20;
+            let initialX = posX;
+
+            targetContainer.appendChild(p);
+
+            function update() {
+                posY += speedY;
+                posX = initialX + Math.sin(posY * waveFreq) * waveAmp + (posY * speedX);
+                angle += spinSpeed;
+                
+                p.style.transform = `translate3d(${posX}px, ${posY}px, 0) rotate(${angle}deg)`;
+                
+                if (posY < window.innerHeight && posX > -50 && posX < window.innerWidth + 50) {
+                    requestAnimationFrame(update);
+                } else {
+                    // Réinitialisation intelligente en haut pour l'écoulement continu sur toute la largeur
+                    if (targetContainer.isConnected) {
+                        posY = -20;
+                        posX = Math.random() * window.innerWidth;
+                        initialX = posX;
+                        requestAnimationFrame(update);
+                    } else {
+                        p.remove();
+                    }
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        // --- EFFETS AUDIO SYNTHÉTISEURS ---
+        function playClack() {
+            if(!audioCtx) return;
+            let time = audioCtx.currentTime;
+            
+            let osc1 = audioCtx.createOscillator(), gain1 = audioCtx.createGain();
+            osc1.type = 'triangle'; 
+            osc1.frequency.setValueAtTime(190 + Math.random() * 45, time);
+            gain1.gain.setValueAtTime(0.35, time); 
+            gain1.gain.exponentialRampToValueAtTime(0.001, time + 0.03);
+            osc1.connect(gain1); gain1.connect(audioCtx.destination);
+            osc1.start(time); osc1.stop(time + 0.04);
+
+            let osc2 = audioCtx.createOscillator(), gain2 = audioCtx.createGain();
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(95 + Math.random() * 15, time);
+            gain2.gain.setValueAtTime(0.20, time);
+            gain2.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+            osc2.connect(gain2); gain2.connect(audioCtx.destination);
+            osc2.start(time); osc2.stop(time + 0.06);
+        }
+
+        function playDing() {
+            if(!audioCtx) return;
+            let time = audioCtx.currentTime;
+            let osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.type = 'sine'; 
+            osc.frequency.setValueAtTime(1650, time); 
+            gain.gain.setValueAtTime(0.25, time); 
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.45);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(time); osc.stop(time + 0.5);
+        }
+
+        function playPaperSweep() {
+            if(!audioCtx) return;
+            let osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(170, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime); gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.7);
+        }
+
+        function playDawnChords() {
+            if(!audioCtx) return;
+            [196.00, 261.63, 329.63, 392.00, 523.25].forEach((freq, i) => {
+                let osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+                osc.type = 'sine'; osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.05, audioCtx.currentTime + 0.7 + (i * 0.12));
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 4.8);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 5.0);
+            });
+        }
+
+        function playSwitch() {
+            if(!audioCtx) return;
+            let osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.type = 'sine'; osc.frequency.setValueAtTime(85, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            osc.start(); osc.stop(audioCtx.currentTime + 0.07);
+        }
+    </script>
+</body>
+</html>
